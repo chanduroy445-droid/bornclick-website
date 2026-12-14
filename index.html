@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bornclick — Clicks That Convert | Digital Growth Agency</title>
+  <meta name="description" content="Bornclick is a Bengaluru-based Digital Growth Agency engineering high-converting paid ads, AI video campaigns, high-speed websites, SEO, and 24/7 WhatsApp AI automation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#FF5500',
+              amber: '#FF8A00',
+              black: '#0A0A0A',
+              dark: '#121212',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --orange: #FF5500;
+      --amber: #FF8A00;
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Kinetic Entrance Curtain */
+    #entrance-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0A0A0A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+    }
+    #entrance-curtain.curtain-done {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #FF5500, #FF8A00);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Subtle SaaS Dot Grid */
+    .bg-saas-grid {
+      background-image: radial-gradient(rgba(10, 10, 10, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Gradient Text */
+    .text-gradient-orange {
+      background: linear-gradient(135deg, #FF5500 0%, #FF8A00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Kinetic Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeScrollReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee-reverse {
+      display: flex;
+      width: max-content;
+      animation: marqueeScrollReverse 32s linear infinite;
+    }
+    .marquee-wrap:hover .animate-marquee,
+    .marquee-wrap:hover .animate-marquee-reverse {
+      animation-play-state: paused;
+    }
+
+    /* 3D Spatial Growth Stack */
+    .spatial-stage {
+      perspective: 1400px;
+    }
+    .spatial-rig {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .spatial-layer {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+    .spatial-rig.exploded .layer-1 {
+      transform: translateZ(48px) translateY(-10px);
+    }
+    .spatial-rig.exploded .layer-2 {
+      transform: translateZ(20px);
+    }
+    .spatial-rig.exploded .layer-3 {
+      transform: translateZ(-12px) translateY(10px);
+    }
+
+    /* Laser Energy Pulse */
+    @keyframes pulseDown {
+      0% { top: 0%; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .laser-pulse {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FF8A00, #FF5500);
+      box-shadow: 0 0 14px #FF5500;
+      animation: pulseDown 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .laser-pulse.fast {
+      animation-duration: 0.75s;
+    }
+
+    /* 3D Card Tilt & Glare */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 22px 45px -12px rgba(255, 85, 0, 0.16);
+      border-color: rgba(255, 85, 0, 0.45);
+    }
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 85, 0, 0.11), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Equalizer & Sparkline Micro-animations */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 1.2s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-up.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FF5500] selection:text-white">
+
+  <!-- Kinetic Entrance Curtain -->
+  <div id="entrance-curtain">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FF5500] to-[#FF8A00] flex items-center justify-center shadow-lg shadow-[#FF5500]/40">
+        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none">
+          <path d="M5 4L19 11.5L12.5 13.5L10.5 20L5 4Z" fill="currentColor" />
+          <path d="M18 3V7M16 5H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="text-white font-display font-extrabold text-2xl tracking-tight">
+        Born<span class="text-[#FF5500]">click</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Single-Line Fixed Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5500] to-[#FF8A00] flex items-center justify-center shadow-md shadow-[#FF5500]/25 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+            <path d="M5 4L19 11.5L12.5 13.5L10.5 20L5 4Z" fill="currentColor" />
+            <path d="M18 3V7M16 5H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-xl tracking-tight text-black leading-none whitespace-nowrap">
+            Born<span class="text-[#FF5500]">click</span>
+          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-neutral-500 mt-0.5 whitespace-nowrap">
+            Clicks That Convert
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Single-Line Nav -->
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="#services" class="text-sm font-semibold text-neutral-700 hover:text-[#FF5500] transition-colors whitespace-nowrap">Services (14)</a>
+        <a href="#industries" class="text-sm font-semibold text-neutral-700 hover:text-[#FF5500] transition-colors whitespace-nowrap">Industries (12)</a>
+        <a href="#process" class="text-sm font-semibold text-neutral-700 hover:text-[#FF5500] transition-colors whitespace-nowrap">Execution Process</a>
+        <a href="#contact" class="text-sm font-semibold text-neutral-700 hover:text-[#FF5500] transition-colors whitespace-nowrap">Bengaluru HQ</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="openAuditModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white text-sm font-semibold hover:bg-[#FF5500] transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-[#FF5500]/30 whitespace-nowrap cursor-pointer">
+          <span>Book Free Audit</span>
+          <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+          </svg>
+        </button>
+
+        <!-- Mobile Drawer Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl border border-black/10 text-black hover:bg-neutral-100 transition-colors cursor-pointer">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-black/10 px-4 pt-3 pb-6 space-y-3">
+      <a href="#services" onclick="closeMobileMenu()" class="block py-2 text-base font-semibold text-neutral-800 hover:text-[#FF5500]">Services (14)</a>
+      <a href="#industries" onclick="closeMobileMenu()" class="block py-2 text-base font-semibold text-neutral-800 hover:text-[#FF5500]">Industries We Scale (12)</a>
+      <a href="#process" onclick="closeMobileMenu()" class="block py-2 text-base font-semibold text-neutral-800 hover:text-[#FF5500]">Execution Process</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block py-2 text-base font-semibold text-neutral-800 hover:text-[#FF5500]">Bengaluru HQ & Contact</a>
+      <button onclick="closeMobileMenu(); openAuditModal();" class="w-full mt-2 py-3 rounded-xl bg-[#FF5500] text-white font-semibold text-sm">
+        Book Free Growth Audit →
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 bg-saas-grid overflow-hidden">
+    <!-- Ambient Orange Glow -->
+    <div class="pointer-events-none absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-[#FF5500]/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 -left-24 w-[420px] h-[420px] rounded-full bg-[#FF8A00]/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Positioning & CTA -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black text-white text-xs font-semibold tracking-wide shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-ping"></span>
+            <span>Clicks That Convert • Digital Growth Agency</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] text-black tracking-tight leading-[1.08]">
+            Born to Scale <br />
+            <span class="text-gradient-orange">Your Brand</span> With <br />
+            AI & Performance.
+          </h1>
+
+          <p class="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">
+            We engineer end-to-end customer acquisition systems—combining high-converting Meta & Google Ads, AI video creatives, fast websites, and instant WhatsApp AI qualification so every click turns into real business revenue.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button onclick="openAuditModal()" class="px-7 py-4 rounded-2xl bg-[#FF5500] hover:bg-black text-white font-semibold text-sm sm:text-base transition-all duration-300 shadow-lg shadow-[#FF5500]/30 hover:shadow-black/20 flex items-center gap-2.5 cursor-pointer">
+              <span>Claim Free Growth Blueprint</span>
+              <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <a href="#services" class="px-6 py-4 rounded-2xl bg-white border border-black/15 hover:border-black text-black font-semibold text-sm sm:text-base transition-all">
+              Explore 14 Services
+            </a>
+          </div>
+
+          <!-- Honest Launch-Ready Capabilities Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-black/10">
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-black">14+</div>
+              <div class="text-xs text-neutral-500 font-medium mt-0.5">Full-Stack Growth & AI Services</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-[#FF5500]">&lt;3 Sec</div>
+              <div class="text-xs text-neutral-500 font-medium mt-0.5">AI WhatsApp Lead Auto-Reply</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-black">48 Hrs</div>
+              <div class="text-xs text-neutral-500 font-medium mt-0.5">Campaign & Funnel Launch</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Unique 3D Isometric Spatial Growth Stack -->
+        <div class="lg:col-span-6">
+          <div class="bg-[#0A0A0A] rounded-3xl p-5 sm:p-7 border border-white/10 shadow-2xl relative overflow-hidden">
+            <!-- Top Control Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF5500]"></span>
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-white">Bornclick Growth OS</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggle-explode-btn" onclick="toggleExplodeStack()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white transition-colors cursor-pointer">
+                  Explode 3D Depth
+                </button>
+                <button onclick="simulateLiveClick()" class="px-3 py-1 rounded-full bg-[#FF5500] hover:bg-[#FF8A00] text-[11px] font-semibold text-white transition-colors shadow-sm cursor-pointer">
+                  ⚡ Simulate Live Click
+                </button>
+              </div>
+            </div>
+
+            <!-- Industry Preset Switcher Pills -->
+            <div class="flex flex-wrap gap-1.5 my-4" id="stack-industry-tabs">
+              <button onclick="setStackIndustry('jewellery')" data-stack="jewellery" class="stack-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FF5500] text-white transition-all cursor-pointer">Jewellery</button>
+              <button onclick="setStackIndustry('restaurant')" data-stack="restaurant" class="stack-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-neutral-300 hover:bg-white/10 transition-all cursor-pointer">Restaurants</button>
+              <button onclick="setStackIndustry('pub')" data-stack="pub" class="stack-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-neutral-300 hover:bg-white/10 transition-all cursor-pointer">Pubs & Lounges</button>
+              <button onclick="setStackIndustry('hospital')" data-stack="hospital" class="stack-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-neutral-300 hover:bg-white/10 transition-all cursor-pointer">Hospitals</button>
+            </div>
+
+            <!-- 3D Spatial Perspective Rig -->
+            <div id="spatial-stage" class="spatial-stage py-2">
+              <div id="spatial-rig" class="spatial-rig space-y-0">
+
+                <!-- Layer 01: Attention Capture -->
+                <div class="spatial-layer layer-1 rounded-2xl bg-gradient-to-r from-neutral-900 to-neutral-800 border border-white/15 p-4 shadow-lg">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#FF8A00]">Layer 01 • Ad & Reel Hook</span>
+                    <span id="stack-channel-badge" class="text-[10px] px-2 py-0.5 rounded bg-[#FF5500]/20 text-[#FF8A00] font-semibold">Meta Reels + Google Search</span>
+                  </div>
+                  <p id="stack-layer-1-text" class="text-sm font-semibold text-white">
+                    "Festive Bridal Diamond Showcase — Book Private Store Viewing"
+                  </p>
+                </div>
+
+                <!-- Fiber Connector 1 -> 2 -->
+                <div class="relative h-7 flex items-center justify-center">
+                  <div class="w-0.5 h-full bg-white/15"></div>
+                  <div class="laser-pulse" id="pulse-1"></div>
+                </div>
+
+                <!-- Layer 02: AI WhatsApp Qualification -->
+                <div class="spatial-layer layer-2 rounded-2xl bg-neutral-900/95 border border-[#FF5500]/40 p-4 shadow-lg">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#FF5500]">Layer 02 • &lt;3s AI WhatsApp Router</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">24/7 Active Bot</span>
+                  </div>
+                  <p id="stack-layer-2-text" class="text-xs sm:text-sm text-neutral-300">
+                    Instant WhatsApp greeting sends bridal lookbook, asks budget & preferred slot, and notifies sales desk.
+                  </p>
+                </div>
+
+                <!-- Fiber Connector 2 -> 3 -->
+                <div class="relative h-7 flex items-center justify-center">
+                  <div class="w-0.5 h-full bg-white/15"></div>
+                  <div class="laser-pulse" id="pulse-2" style="animation-delay: 0.5s;"></div>
+                </div>
+
+                <!-- Layer 03: Confirmed Revenue Outcome -->
+                <div class="spatial-layer layer-3 rounded-2xl bg-white text-black p-4 shadow-xl border border-white">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-[#FF5500]">Layer 03 • Verified Outcome</span>
+                    <span id="stack-status-pill" class="text-[10px] px-2.5 py-0.5 rounded-full bg-black text-white font-bold">Ready to Deploy</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <p id="stack-layer-3-text" class="text-sm font-display font-bold text-black">
+                      Confirmed Showroom Appointment + CRM Sync
+                    </p>
+                    <span id="click-counter-badge" class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-[#FF5500]/10 text-[#FF5500]">
+                      Live Sync
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Dual-Row Service Marquee -->
+  <section class="bg-black py-4 border-y border-white/10 marquee-wrap overflow-hidden">
+    <div class="animate-marquee flex items-center gap-8 text-white/90 text-xs sm:text-sm font-display font-bold uppercase tracking-wider">
+      <span>★ Meta Ads</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Google Ads</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>AI Video Advertisements</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Instagram Reels Creation</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>WhatsApp AI Chatbots</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Website Development</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Google Maps & GMB Ranking</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>High-Converting Landing Pages</span>
+      <span class="text-[#FF5500]">•</span>
+      <!-- Duplicate for seamless loop -->
+      <span>★ Meta Ads</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Google Ads</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>AI Video Advertisements</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Instagram Reels Creation</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>WhatsApp AI Chatbots</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Website Development</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>Google Maps & GMB Ranking</span>
+      <span class="text-[#FF5500]">•</span>
+      <span>High-Converting Landing Pages</span>
+      <span class="text-[#FF5500]">•</span>
+    </div>
+  </section>
+
+  <!-- Founding Client Offer Banner -->
+  <section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="rounded-3xl bg-gradient-to-r from-[#FF5500] via-[#FF6A00] to-[#FF8A00] p-6 sm:p-8 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl shadow-[#FF5500]/20">
+      <div class="space-y-2 max-w-2xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-black/20 text-xs font-bold uppercase tracking-wider">
+          Founding Partner Launch Advantage
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+          Get a Custom Ad Funnel & Sample Landing Page Demo Before You Spend ₹1 on Ads.
+        </h2>
+        <p class="text-white/90 text-sm sm:text-base">
+          Zero long-term lock-ins. We audit your current online presence, map your competitor keywords in Bengaluru & across India, and build your first conversion roadmap free.
+        </p>
+      </div>
+      <button onclick="openAuditModal()" class="shrink-0 px-6 py-3.5 rounded-2xl bg-black hover:bg-white text-white hover:text-black font-bold text-sm transition-all duration-300 shadow-lg cursor-pointer">
+        Book Your Free Blueprint →
+      </button>
+    </div>
+  </section>
+
+  <!-- All 14 Services Section (3D Tilt SaaS Cards with Live Telemetry Micro-Widgets) -->
+  <section id="services" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#FF5500]/10 text-[#FF5500] text-xs font-bold uppercase tracking-wider mb-3">
+            Full-Stack Capabilities
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-black tracking-tight">
+            14 Growth & AI Services
+          </h2>
+          <p class="text-neutral-600 mt-3 max-w-2xl text-sm sm:text-base">
+            Every service is engineered to work together—capturing attention through AI video & paid ads and converting leads via fast landing pages and WhatsApp automation.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="service-filters">
+          <button onclick="filterServices('all')" data-cat="all" class="srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white transition-all cursor-pointer">All (14)</button>
+          <button onclick="filterServices('ads')" data-cat="ads" class="srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-all cursor-pointer">Paid Ads & Funnels</button>
+          <button onclick="filterServices('creative')" data-cat="creative" class="srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-all cursor-pointer">AI Video & Branding</button>
+          <button onclick="filterServices('web')" data-cat="web" class="srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-all cursor-pointer">Web & Search</button>
+          <button onclick="filterServices('ai')" data-cat="ai" class="srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-all cursor-pointer">AI Automation</button>
+        </div>
+      </div>
+
+      <!-- 14 Services Grid -->
+      <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 High-Growth Industries Section -->
+  <section id="industries" class="py-16 lg:py-24 bg-[#0A0A0A] text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute top-0 right-1/4 w-96 h-96 rounded-full bg-[#FF5500]/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#FF5500]/20 text-[#FF8A00] text-xs font-bold uppercase tracking-wider mb-3">
+            Vertical Growth Playbooks
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+            12 Industries We Scale
+          </h2>
+          <p class="text-neutral-400 mt-3 max-w-2xl text-sm sm:text-base">
+            Select any industry below to inspect the exact ad angle, conversion channel, and AI follow-up engine we deploy for that business model.
+          </p>
+        </div>
+
+        <!-- Industry Group Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterIndustries('all')" data-ind-group="all" class="ind-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-[#FF5500] text-white transition-all cursor-pointer">All (12)</button>
+          <button onclick="filterIndustries('hospitality')" data-ind-group="hospitality" class="ind-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition-all cursor-pointer">Hospitality & Nightlife</button>
+          <button onclick="filterIndustries('retail')" data-ind-group="retail" class="ind-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition-all cursor-pointer">Retail & Luxury</button>
+          <button onclick="filterIndustries('health')" data-ind-group="health" class="ind-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition-all cursor-pointer">Healthcare & Services</button>
+        </div>
+      </div>
+
+      <!-- 12 Industries Grid -->
+      <div id="industries-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mb-10">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Live 3-Node Industry Acquisition Pipeline Viewer -->
+      <div class="rounded-3xl bg-white/[0.04] border border-white/10 p-6 sm:p-8 reveal-up">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#FF8A00]">Active Funnel Architecture</span>
+            <h3 id="active-ind-title" class="font-display font-extrabold text-xl sm:text-2xl text-white mt-1">
+              Jewellery Stores — High-Ticket Showroom Funnel
+            </h3>
+          </div>
+          <button onclick="openAuditModalWithIndustry()" class="px-5 py-2.5 rounded-xl bg-[#FF5500] hover:bg-white text-white hover:text-black font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            Launch For This Industry →
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 pt-6">
+          <div class="rounded-2xl bg-black/60 border border-white/10 p-5">
+            <div class="text-xs font-bold text-[#FF5500] uppercase tracking-wider mb-2">01 • Traffic & Hook</div>
+            <p id="active-ind-step1" class="text-sm text-neutral-200 leading-relaxed">
+              Hyper-local Meta Reels showcasing bridal gold & diamond collections with AI voiceovers + Google Search ads for wedding jewellery buyers.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-black/60 border border-white/10 p-5">
+            <div class="text-xs font-bold text-[#FF8A00] uppercase tracking-wider mb-2">02 • AI Qualification</div>
+            <p id="active-ind-step2" class="text-sm text-neutral-200 leading-relaxed">
+              Click-to-WhatsApp AI assistant shares digital catalog PDFs, captures occasion date & budget range, and schedules private store visits.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-black/60 border border-white/10 p-5">
+            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-2">03 • Conversion & Retention</div>
+            <p id="active-ind-step3" class="text-sm text-neutral-200 leading-relaxed">
+              Automated appointment reminders, Google Maps 5-star review automation, and festive VIP broadcast sequences.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Step Execution Process -->
+  <section id="process" class="py-16 lg:py-24 bg-saas-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider mb-3">
+          How We Work
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-black tracking-tight">
+          From Kickoff to Live Leads in 4 Steps
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-3xl bg-white border border-black/10 p-6 shadow-sm hover:border-[#FF5500] transition-all reveal-up">
+          <div class="w-10 h-10 rounded-xl bg-[#FF5500] text-white font-display font-extrabold flex items-center justify-center mb-5">01</div>
+          <h3 class="font-display font-bold text-lg text-black mb-2">Audit & Competitor Map</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">We analyze your market, top local competitors, ad gaps, and high-intent search keywords.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-black/10 p-6 shadow-sm hover:border-[#FF5500] transition-all reveal-up">
+          <div class="w-10 h-10 rounded-xl bg-black text-white font-display font-extrabold flex items-center justify-center mb-5">02</div>
+          <h3 class="font-display font-bold text-lg text-black mb-2">AI Creatives & Funnel Build</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">Our team produces scroll-stopping AI video ads, reels, high-speed landing pages, and WhatsApp bots.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-black/10 p-6 shadow-sm hover:border-[#FF5500] transition-all reveal-up">
+          <div class="w-10 h-10 rounded-xl bg-[#FF5500] text-white font-display font-extrabold flex items-center justify-center mb-5">03</div>
+          <h3 class="font-display font-bold text-lg text-black mb-2">48-Hour Campaign Launch</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">Precision Meta & Google ad campaigns go live with pixel tracking, UTM attribution, and instant lead alerts.</p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-black/10 p-6 shadow-sm hover:border-[#FF5500] transition-all reveal-up">
+          <div class="w-10 h-10 rounded-xl bg-black text-white font-display font-extrabold flex items-center justify-center mb-5">04</div>
+          <h3 class="font-display font-bold text-lg text-black mb-2">Scale Winners & Report</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">We cut wasted ad spend daily, scale winning creatives, and share transparent live cost-per-lead reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark 4-Column Agency Footer -->
+  <footer id="contact" class="bg-[#0A0A0A] text-white pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+
+        <!-- Column 1: Brand Info & Social Icons -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF5500] to-[#FF8A00] flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4L19 11.5L12.5 13.5L10.5 20L5 4Z" fill="currentColor" />
+                <path d="M18 3V7M16 5H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl tracking-tight text-white">Born<span class="text-[#FF5500]">click</span></div>
+              <div class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400">Clicks That Convert</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-neutral-400 leading-relaxed">
+            Bornclick is a performance-driven Digital Growth Agency based in Bengaluru, India. We help ambitious brands scale with paid ads, AI video production, high-converting web solutions, and 24/7 WhatsApp automation.
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-neutral-300">14+ Growth Services</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-neutral-300">AI-First Execution</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-neutral-300">Bengaluru, India</span>
+          </div>
+
+          <!-- Connect With Us: Instagram, Facebook, YouTube, X (Twitter) -->
+          <div class="pt-2">
+            <div class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-3">Connect With Us</div>
+            <div class="flex items-center gap-3">
+              <!-- Instagram -->
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Bornclick on Instagram" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#FF5500] border border-white/10 flex items-center justify-center text-white transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+
+              <!-- Facebook -->
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Bornclick on Facebook" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#FF5500] border border-white/10 flex items-center justify-center text-white transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                </svg>
+              </a>
+
+              <!-- YouTube -->
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="Bornclick on YouTube" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#FF5500] border border-white/10 flex items-center justify-center text-white transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+
+              <!-- X (Twitter) -->
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Bornclick on X" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-[#FF5500] border border-white/10 flex items-center justify-center text-white transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Agency Services -->
+        <div class="lg:col-span-3 space-y-3">
+          <div class="flex items-center gap-2 text-sm font-display font-bold text-white">
+            <span class="w-2 h-2 rounded-full bg-[#FF5500]"></span>
+            <span>Core Services</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-neutral-400">
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› Meta & Google Performance Ads</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› AI Video Ads & Instagram Reels</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› Website & Landing Page Design</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› SEO & Google Maps Ranking</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› WhatsApp AI Chatbots & Funnels</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› Graphic Design & Brand Identity</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› Influencer & UGC Collaborations</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div class="lg:col-span-2 space-y-3">
+          <div class="flex items-center gap-2 text-sm font-display font-bold text-white">
+            <span class="w-2 h-2 rounded-full bg-[#FF5500]"></span>
+            <span>Quick Links</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-neutral-400">
+            <li><a href="#top" class="hover:text-[#FF5500] transition-colors">› Home</a></li>
+            <li><a href="#services" class="hover:text-[#FF5500] transition-colors">› All 14 Services</a></li>
+            <li><a href="#industries" class="hover:text-[#FF5500] transition-colors">› 12 Industries</a></li>
+            <li><a href="#process" class="hover:text-[#FF5500] transition-colors">› Execution Process</a></li>
+            <li><button onclick="openAuditModal()" class="hover:text-[#FF5500] transition-colors text-left cursor-pointer">› Book Free Audit</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact Info & Bengaluru HQ -->
+        <div class="lg:col-span-3 space-y-3.5">
+          <div class="flex items-center gap-2 text-sm font-display font-bold text-white">
+            <span class="w-2 h-2 rounded-full bg-[#FF5500]"></span>
+            <span>Contact Info</span>
+          </div>
+
+          <div class="space-y-3 text-sm text-neutral-300">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#FF5500] shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Outer Ring Rd, Devarabisanahalli, Bellandur, Bengaluru, Karnataka 560103</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="copyAddress()" id="copy-addr-btn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors cursor-pointer">
+                Copy Address
+              </button>
+              <a href="https://maps.google.com/?q=Outer+Ring+Rd,+Devarabisanahalli,+Bellandur,+Bengaluru,+Karnataka+560103" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#FF5500] hover:bg-[#FF8A00] text-xs font-semibold text-white transition-colors">
+                Open Maps ↗
+              </a>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-neutral-400 pt-1">
+              <svg class="w-4 h-4 text-[#FF5500] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>MON – SAT • 10:00 AM to 7:30 PM IST</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 text-neutral-300">
+              <svg class="w-4 h-4 text-[#FF5500] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>hello@bornclick.com</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <div>© 2026 Bornclick Digital Growth Agency. All rights reserved.</div>
+        <div>Clicks That Convert • Bellandur, Bengaluru</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Service Deliverables Inspection Modal -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-black/10 relative">
+      <button onclick="closeServiceModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-black hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+        ✕
+      </button>
+      <span id="modal-srv-badge" class="inline-block px-3 py-1 rounded-full bg-[#FF5500]/10 text-[#FF5500] text-xs font-bold uppercase tracking-wider mb-3">
+        Deliverables
+      </span>
+      <h3 id="modal-srv-title" class="font-display font-extrabold text-2xl text-black mb-2">Service Name</h3>
+      <p id="modal-srv-desc" class="text-sm text-neutral-600 mb-5 leading-relaxed"></p>
+      <div class="bg-neutral-50 rounded-2xl p-4 border border-black/5 mb-6">
+        <div class="text-xs font-bold uppercase tracking-wider text-black mb-3">What's Included:</div>
+        <ul id="modal-srv-list" class="space-y-2 text-sm text-neutral-700"></ul>
+      </div>
+      <button id="modal-srv-cta" class="w-full py-3.5 rounded-2xl bg-[#FF5500] hover:bg-black text-white font-bold text-sm transition-colors cursor-pointer">
+        Request Proposal For This Service →
+      </button>
+    </div>
+  </div>
+
+  <!-- Book Free Growth Audit Modal -->
+  <div id="audit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-black/10 relative my-8">
+      <button onclick="closeAuditModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-black hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+        ✕
+      </button>
+
+      <div id="audit-form-view">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#FF5500]/10 text-[#FF5500] text-xs font-bold uppercase tracking-wider mb-2">
+          Free Growth Blueprint
+        </span>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-black">Book Your Free Audit</h3>
+        <p class="text-sm text-neutral-600 mt-1 mb-5">
+          Tell us about your business and select the services you need. We'll prepare a custom growth roadmap within 24 hours.
+        </p>
+
+        <form onsubmit="submitAuditForm(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-black mb-1">Your Name *</label>
+              <input type="text" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-black/15 focus:border-[#FF5500] focus:outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-black mb-1">WhatsApp / Phone *</label>
+              <input type="tel" required placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-black/15 focus:border-[#FF5500] focus:outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-black mb-1">Business / Brand Name *</label>
+            <input type="text" id="audit-business-input" required placeholder="e.g. Aura Jewellers / Urban Bistro" class="w-full px-3.5 py-2.5 rounded-xl border border-black/15 focus:border-[#FF5500] focus:outline-none text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-black mb-2">Select Services Interested In:</label>
+            <div id="audit-service-chips" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#FF5500] hover:bg-black text-white font-bold text-sm transition-all shadow-lg shadow-[#FF5500]/25 cursor-pointer">
+            Confirm Free Growth Audit →
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="audit-success-view" class="hidden text-center py-8 space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center mx-auto text-2xl font-bold">
+          ✓
+        </div>
+        <h3 class="font-display font-extrabold text-2xl text-black">Audit Request Confirmed!</h3>
+        <p class="text-sm text-neutral-600 max-w-md mx-auto">
+          Thank you! Our Bengaluru strategy team is preparing your custom Bornclick Growth Blueprint and will connect with you on WhatsApp shortly.
+        </p>
+        <button onclick="closeAuditModal()" class="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-semibold cursor-pointer">
+          Back to Website
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. All 14 Services Data
+    const SERVICES_DATA = [
+      {
+        id: 'meta-ads',
+        name: 'Meta Ads (Instagram & Facebook)',
+        cat: 'ads',
+        badge: 'Paid Ads',
+        metric: 'ROAS Engine',
+        desc: 'Full-funnel Instagram & Facebook ad campaigns built to generate qualified WhatsApp inquiries, store visits, and online orders.',
+        items: ['Audience & Competitor Ad Spy Research', 'Click-to-WhatsApp & Lead Form Funnels', 'A/B Hook & Creative Testing', 'Daily CPA Optimization & Retargeting']
+      },
+      {
+        id: 'google-ads',
+        name: 'Google Ads (Search & YouTube)',
+        cat: 'ads',
+        badge: 'High-Intent',
+        metric: 'Search Capture',
+        desc: 'Capture customers actively searching for your products or services on Google Search, Display, and YouTube.',
+        items: ['High-Intent Buyer Keyword Bidding', 'Negative Keyword Waste Protection', 'Call-Only & Local Store Extensions', 'Conversion & Call Tracking Setup']
+      },
+      {
+        id: 'ai-video',
+        name: 'AI Video Advertisements',
+        cat: 'creative',
+        badge: 'AI Studio',
+        metric: '3x Hook Rate',
+        desc: 'Studio-grade AI commercial ad films, hyper-realistic product visuals, and multilingual voiceovers produced at 5x speed.',
+        items: ['AI Spokesperson & Multilingual Voiceovers', '3D/AI Product Visual Storytelling', 'Scroll-Stopping 3-Second Visual Hooks', 'Multi-Aspect Ratio Exports (9:16, 1:1, 16:9)']
+      },
+      {
+        id: 'reels',
+        name: 'Instagram Reels Creation',
+        cat: 'creative',
+        badge: 'Viral Growth',
+        metric: '9:16 Retention',
+        desc: 'End-to-end viral reel scripting, dynamic kinetic captions, sound design, and trend-aligned editing.',
+        items: ['Monthly Viral Hook & Script Bank', 'Dynamic Motion Captions & B-Roll Cuts', 'Trending Audio & Pacing Optimization', 'Cover Thumbnail & Hashtag Strategy']
+      },
+      {
+        id: 'social-media',
+        name: 'Social Media Management',
+        cat: 'creative',
+        badge: 'Brand Presence',
+        metric: '30-Day Grid',
+        desc: 'Complete Instagram, Facebook, and LinkedIn content calendar, aesthetic grid design, posting, and community engagement.',
+        items: ['30-Day Content & Festival Calendar', 'High-Engagement Carousels & Stories', 'Bio, Highlights & Profile Optimization', 'Monthly Growth & Reach Analytics']
+      },
+      {
+        id: 'graphic-design',
+        name: 'Graphic Design & Brand Identity',
+        cat: 'creative',
+        badge: 'Visual Identity',
+        metric: 'Brand Kit',
+        desc: 'Memorable logos, color systems, ad creatives, brochures, menus, and social media templates tailored to your brand.',
+        items: ['Primary Logo, Icon & Typography System', 'High-Converting Static Ad Creatives', 'Print Menus, Standees & Packaging', 'Editable Social Media Brand Templates']
+      },
+      {
+        id: 'web-dev',
+        name: 'Website Development',
+        cat: 'web',
+        badge: 'Web Engineering',
+        metric: '99 Speed Score',
+        desc: 'Blazing-fast, mobile-first business websites and e-commerce stores engineered with modern UI and conversion psychology.',
+        items: ['Custom Responsive UI/UX Design', 'Sub-Second Load Speed Optimization', 'WhatsApp Float & Direct Lead Forms', 'On-Page Technical SEO Architecture']
+      },
+      {
+        id: 'seo',
+        name: 'Search Engine Optimization (SEO)',
+        cat: 'web',
+        badge: 'Organic Rank',
+        metric: 'Top 3 SERP',
+        desc: 'Long-term organic Google rankings through technical site audits, authority backlinks, and high-intent local content.',
+        items: ['Technical Site Speed & Schema Markup', 'Local & Commercial Keyword Clustering', 'SEO Blog & Service Page Copywriting', 'Monthly Ranking & Traffic Reports']
+      },
+      {
+        id: 'gmb',
+        name: 'Google Business Profile (GMB)',
+        cat: 'web',
+        badge: 'Local Maps',
+        metric: 'Map Pack #1',
+        desc: 'Dominate "Near Me" searches on Google Maps to drive daily phone calls, direction requests, and walk-in footfall.',
+        items: ['Complete GMB Profile & Category Optimization', 'Weekly Geo-Tagged Posts & Offer Updates', 'QR-Code 5-Star Review Generation System', 'Local Citation & NAP Consistency']
+      },
+      {
+        id: 'landing-pages',
+        name: 'High-Converting Landing Pages',
+        cat: 'ads',
+        badge: 'CRO Funnel',
+        metric: '+42% CVR Lift',
+        desc: 'Dedicated single-goal campaign pages engineered to turn paid ad clicks into booked appointments and inquiries.',
+        items: ['Persuasive Direct-Response Copywriting', 'Social Proof, Offer & Urgency Architecture', 'Instant WhatsApp & Calendar Integration', 'Mobile Thumb-Zone Layout Optimization']
+      },
+      {
+        id: 'lead-gen',
+        name: 'Lead Generation & Sales Funnels',
+        cat: 'ads',
+        badge: 'Pipeline',
+        metric: 'Qualified SQLs',
+        desc: 'Multi-step lead qualification funnels that filter out low-intent clicks and deliver verified buyers straight to your CRM.',
+        items: ['Multi-Step Quiz & Intent Qualification Forms', 'Automated CRM & Google Sheets Sync', 'Instant SMS & Email Lead Notifications', 'Retargeting Sequences for Drop-Offs']
+      },
+      {
+        id: 'ai-automation',
+        name: 'AI Automation',
+        cat: 'ai',
+        badge: '24/7 Ops',
+        metric: 'Zero Delay',
+        desc: 'Custom AI workflows connecting your ads, website, CRM, and calendar so zero leads ever slip through the cracks.',
+        items: ['Automated Lead Routing & Follow-Up', 'AI Appointment Scheduling & Reminders', 'CRM Pipeline & Invoice Automation', 'Custom Internal AI Team Assistants']
+      },
+      {
+        id: 'whatsapp-ai',
+        name: 'WhatsApp Marketing & AI Chatbots',
+        cat: 'ai',
+        badge: 'Conversational AI',
+        metric: '<3s Reply',
+        desc: 'Official WhatsApp Business API chatbots that reply in under 3 seconds, share catalogs, qualify buyers, and book slots 24/7.',
+        items: ['24/7 AI Sales & FAQ Auto-Responder', 'Interactive Catalog & Menu Carousels', 'Automated Booking & Reminder Flows', 'Compliant Broadcast Campaign Setup']
+      },
+      {
+        id: 'influencer-ugc',
+        name: 'Influencer & UGC Collaborations',
+        cat: 'creative',
+        badge: 'Creator Trust',
+        metric: 'Native Reach',
+        desc: 'Authentic local creator partnerships and user-generated review reels that build immediate social proof and trust.',
+        items: ['Vetted Local Creator Shortlisting', 'Script Briefs & Hook Direction', 'Whitelisting Rights for Paid Ad Scaling', 'Campaign Reach & Engagement Tracking']
+      }
+    ];
+
+    // 2. 12 High-Growth Industries Data
+    const INDUSTRIES_DATA = [
+      {
+        id: 'jewellery',
+        name: 'Jewellery Stores',
+        group: 'retail',
+        tag: 'High-Ticket Retail',
+        title: 'Jewellery Stores — High-Ticket Showroom Funnel',
+        step1: 'Hyper-local Meta Reels showcasing bridal gold & diamond collections with AI voiceovers + Google Search ads for wedding jewellery buyers.',
+        step2: 'Click-to-WhatsApp AI assistant shares digital catalog PDFs, captures occasion date & budget range, and schedules private store visits.',
+        step3: 'Automated appointment reminders, Google Maps 5-star review automation, and festive VIP broadcast sequences.'
+      },
+      {
+        id: 'restaurants',
+        name: 'Restaurants & Cloud Kitchens',
+        group: 'hospitality',
+        tag: 'Daily Footfall & Orders',
+        title: 'Restaurants & Cloud Kitchens — Table & Delivery Engine',
+        step1: 'Mouth-watering AI food reels & hyper-local 5km radius Instagram ads timed before lunch and dinner peaks.',
+        step2: 'One-tap WhatsApp table reservation & direct ordering menu that bypasses heavy aggregator commissions.',
+        step3: 'Google Maps top-3 "Best Restaurant Near Me" ranking + automated weekend dining broadcast offers.'
+      },
+      {
+        id: 'pubs',
+        name: 'Pubs & Nightlife Lounges',
+        group: 'hospitality',
+        tag: 'Weekend Crowd & VIP',
+        title: 'Pubs & Nightlife Lounges — Guestlist & VIP Table Funnel',
+        step1: 'High-energy DJ night, ladies night, and live match screening Reels targeted at nightlife audiences within 10km.',
+        step2: 'Instant WhatsApp guestlist registration & VIP booth inquiry bot with automated QR entry passes.',
+        step3: 'Influencer night-out collaborations and automated Friday/Saturday event reminders to past guests.'
+      },
+      {
+        id: 'hospitals',
+        name: 'Hospitals & Specialty Clinics',
+        group: 'health',
+        tag: 'Patient Appointments',
+        title: 'Hospitals & Specialty Clinics — Verified Patient Acquisition',
+        step1: 'High-intent Google Search ads & educational doctor reels for dental, dermatology, fertility, ortho, and diagnostics.',
+        step2: '24/7 WhatsApp patient coordinator bot that answers treatment FAQs and books confirmed OPD consultation slots.',
+        step3: 'Dominant Google Maps local pack visibility + automated post-visit care & patient review requests.'
+      },
+      {
+        id: 'realestate',
+        name: 'Real Estate & Luxury Interiors',
+        group: 'retail',
+        tag: 'Site Visits',
+        title: 'Real Estate & Luxury Interiors — Qualified Site Visit Pipeline',
+        step1: '3D walkthrough AI video ads on Meta & YouTube paired with high-intent Google property search campaigns.',
+        step2: 'WhatsApp AI qualifier filters budget, BHK preference, and timeline before sharing floor plans & booking site visits.',
+        step3: 'CRM lead scoring + automated follow-up drip sequences until site visit completion.'
+      },
+      {
+        id: 'salons',
+        name: 'Salons & Aesthetic Studios',
+        group: 'health',
+        tag: 'Repeat Bookings',
+        title: 'Salons & Aesthetic Studios — Makeover & Bridal Funnel',
+        step1: 'Before/after transformation Reels and seasonal bridal/skin package ads targeting local beauty audiences.',
+        step2: 'WhatsApp stylist booking assistant with service menu, package pricing, and instant slot confirmation.',
+        step3: 'Automated 30-day repeat visit reminders and Google Maps review growth.'
+      },
+      {
+        id: 'gyms',
+        name: 'Gyms & Fitness Centers',
+        group: 'health',
+        tag: 'Memberships',
+        title: 'Gyms & Fitness Centers — Free Trial to Annual Membership',
+        step1: 'High-energy transformation reels and 3-day free trial pass ads within a 4km neighborhood radius.',
+        step2: 'WhatsApp AI fitness assistant books trial session times and sends location pins automatically.',
+        step3: 'Automated trial follow-ups converting free pass visitors into quarterly & annual memberships.'
+      },
+      {
+        id: 'edtech',
+        name: 'EdTech & Coaching Academies',
+        group: 'health',
+        tag: 'Student Enrollments',
+        title: 'EdTech & Coaching Academies — Webinar & Demo Class Funnel',
+        step1: 'YouTube & Instagram student success ads driving registrations for free demo workshops and counseling.',
+        step2: 'WhatsApp AI counselor shares syllabus brochures, answers fee/batch FAQs, and books parent-counselor calls.',
+        step3: 'Automated class reminders and multi-touch retargeting through admission deadlines.'
+      },
+      {
+        id: 'ecommerce',
+        name: 'E-Commerce & D2C Brands',
+        group: 'retail',
+        tag: 'ROAS Scaling',
+        title: 'E-Commerce & D2C Brands — Profitable Online Store Scaling',
+        step1: 'UGC creator video ads, AI product commercials, and dynamic catalog retargeting across Meta & Google Shopping.',
+        step2: 'Sub-second conversion-optimized product landing pages with bundle upsells and COD/prepaid incentives.',
+        step3: 'Automated WhatsApp abandoned-cart recovery and repeat customer reorder flows.'
+      },
+      {
+        id: 'automobile',
+        name: 'Automobile & Detailing Studios',
+        group: 'retail',
+        tag: 'Test Drives & Ceramic',
+        title: 'Automobile & Detailing Studios — High-Intent Service Bookings',
+        step1: 'ASMR ceramic coating/PPF reels and local Google Search ads for car detailing, servicing, and test drives.',
+        step2: 'WhatsApp vehicle quote assistant capturing car model & service package for instant booking.',
+        step3: '6-month maintenance reminder broadcasts and Google Maps local authority building.'
+      },
+      {
+        id: 'hotels',
+        name: 'Hotels & Weekend Resorts',
+        group: 'hospitality',
+        tag: 'Direct Room Bookings',
+        title: 'Hotels & Weekend Resorts — Direct Staycation & Event Engine',
+        step1: 'Scenic drone & AI staycation video ads targeting weekend travelers in Bengaluru & nearby metros.',
+        step2: 'Direct WhatsApp room availability & corporate offsite inquiry desk saving OTA commission fees.',
+        step3: 'Google Hotel Search visibility + automated guest experience and review collection.'
+      },
+      {
+        id: 'saas',
+        name: 'B2B SaaS & Tech Startups',
+        group: 'health',
+        tag: 'Demo Pipeline',
+        title: 'B2B SaaS & Tech Startups — Qualified Demo & Enterprise Pipeline',
+        step1: 'High-intent Google Search, LinkedIn, and explainer AI video campaigns targeting decision-makers.',
+        step2: 'Interactive SaaS product landing pages with instant calendar demo booking and lead enrichment.',
+        step3: 'Automated CRM workflows and retargeting sequences that shorten B2B sales cycles.'
+      }
+    ];
+
+    // 3. Render 14 Services
+    let currentServiceCat = 'all';
+    function renderServices(cat = 'all') {
+      currentServiceCat = cat;
+      const grid = document.getElementById('services-grid');
+      if (!grid) return;
+      const filtered = cat === 'all' ? SERVICES_DATA : SERVICES_DATA.filter(s => s.cat === cat);
+
+      grid.innerHTML = filtered.map((srv, idx) => `
+        <div class="tilt-card rounded-3xl bg-white border border-black/10 p-6 flex flex-col justify-between cursor-pointer"
+             onmousemove="handleCardTilt(event, this)"
+             onmouseleave="resetCardTilt(this)"
+             onclick="openServiceModal('${srv.id}')">
+          <div class="tilt-glare"></div>
+          <div>
+            <!-- Live SaaS Telemetry Header (Zero Static Images) -->
+            <div class="flex items-center justify-between gap-2 mb-5 pb-3.5 border-b border-black/5">
+              <span class="px-2.5 py-1 rounded-full bg-[#FF5500]/10 text-[#FF5500] text-[11px] font-bold uppercase tracking-wider">
+                ${srv.badge}
+              </span>
+              <div class="flex items-center gap-2">
+                <div class="flex items-end gap-0.5 h-3.5">
+                  <span class="w-1 h-2 bg-[#FF5500] rounded-full eq-bar" style="animation-delay: 0s"></span>
+                  <span class="w-1 h-3.5 bg-[#FF8A00] rounded-full eq-bar" style="animation-delay: 0.2s"></span>
+                  <span class="w-1 h-2.5 bg-black rounded-full eq-bar" style="animation-delay: 0.4s"></span>
+                </div>
+                <span class="text-[11px] font-semibold text-neutral-500">${srv.metric}</span>
+              </div>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-black mb-2.5 leading-snug">
+              ${srv.name}
+            </h3>
+            <p class="text-sm text-neutral-600 leading-relaxed mb-5">
+              ${srv.desc}
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-black/5 text-xs font-bold text-black group-hover:text-[#FF5500]">
+            <span>View Deliverables</span>
+            <span class="w-7 h-7 rounded-full bg-neutral-100 flex items-center justify-center text-[#FF5500]">→</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterServices(cat) {
+      document.querySelectorAll('.srv-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-black text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'srv-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-neutral-100 text-neutral-700 hover:bg-neutral-200 transition-all cursor-pointer';
+        }
+      });
+      renderServices(cat);
+    }
+
+    // 4. Render 12 Industries
+    let selectedIndustryId = 'jewellery';
+    let currentIndGroup = 'all';
+
+    function renderIndustries(group = 'all') {
+      currentIndGroup = group;
+      const grid = document.getElementById('industries-grid');
+      if (!grid) return;
+      const filtered = group === 'all' ? INDUSTRIES_DATA : INDUSTRIES_DATA.filter(i => i.group === group);
+
+      grid.innerHTML = filtered.map(ind => {
+        const isActive = ind.id === selectedIndustryId;
+        return `
+          <button onclick="selectIndustry('${ind.id}')"
+            class="text-left rounded-2xl p-5 border transition-all cursor-pointer ${
+              isActive
+                ? 'bg-[#FF5500] border-[#FF5500] text-white shadow-lg shadow-[#FF5500]/25'
+                : 'bg-white/[0.04] border-white/10 text-white hover:border-[#FF5500]/60'
+            }">
+            <div class="text-[10px] font-bold uppercase tracking-widest ${isActive ? 'text-white/90' : 'text-[#FF8A00]'} mb-1.5">
+              ${ind.tag}
+            </div>
+            <div class="font-display font-bold text-base sm:text-lg leading-snug">
+              ${ind.name}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterIndustries(group) {
+      document.querySelectorAll('.ind-filter-btn').forEach(btn => {
+        if (btn.dataset.indGroup === group) {
+          btn.className = 'ind-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-[#FF5500] text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'ind-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white/10 text-neutral-300 hover:bg-white/20 transition-all cursor-pointer';
+        }
+      });
+      renderIndustries(group);
+    }
+
+    function selectIndustry(id) {
+      selectedIndustryId = id;
+      const ind = INDUSTRIES_DATA.find(i => i.id === id);
+      if (!ind) return;
+      document.getElementById('active-ind-title').textContent = ind.title;
+      document.getElementById('active-ind-step1').textContent = ind.step1;
+      document.getElementById('active-ind-step2').textContent = ind.step2;
+      document.getElementById('active-ind-step3').textContent = ind.step3;
+      renderIndustries(currentIndGroup);
+    }
+
+    // 5. Hero 3D Isometric Spatial Growth Stack Logic
+    const STACK_PRESETS = {
+      jewellery: {
+        badge: 'Meta Reels + Google Search',
+        l1: '"Festive Bridal Diamond Showcase — Book Private Store Viewing"',
+        l2: 'Instant WhatsApp greeting sends bridal lookbook, asks budget & preferred slot, and notifies sales desk.',
+        l3: 'Confirmed Showroom Appointment + CRM Sync'
+      },
+      restaurant: {
+        badge: '5km Hyper-Local Reels + GMB',
+        l1: '"Weekend Chef Special Platter — Reserve Table & Get Welcome Mocktail"',
+        l2: 'WhatsApp AI concierge confirms party size, dining time & dietary notes in under 3 seconds.',
+        l3: 'Confirmed Table Reservation + Direct Order'
+      },
+      pub: {
+        badge: 'Nightlife Reels + VIP Ads',
+        l1: '"Saturday Live DJ & Rooftop Night — Claim Priority Guestlist Pass"',
+        l2: 'WhatsApp bot verifies couple/group entry, generates QR pass & pitches VIP table packages.',
+        l3: 'Confirmed Guestlist QR + VIP Table Booking'
+      },
+      hospital: {
+        badge: 'Google Search + Doctor Reels',
+        l1: '"Advanced Laser & Skin Care Clinic — Book Same-Day Specialist Consult"',
+        l2: '24/7 WhatsApp patient coordinator answers treatment FAQs & locks doctor consultation time.',
+        l3: 'Confirmed OPD Appointment + Reminder Sync'
+      }
+    };
+
+    function setStackIndustry(key) {
+      const data = STACK_PRESETS[key];
+      if (!data) return;
+      document.getElementById('stack-channel-badge').textContent = data.badge;
+      document.getElementById('stack-layer-1-text').textContent = data.l1;
+      document.getElementById('stack-layer-2-text').textContent = data.l2;
+      document.getElementById('stack-layer-3-text').textContent = data.l3;
+
+      document.querySelectorAll('.stack-tab').forEach(btn => {
+        if (btn.dataset.stack === key) {
+          btn.className = 'stack-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FF5500] text-white transition-all cursor-pointer';
+        } else {
+          btn.className = 'stack-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-neutral-300 hover:bg-white/10 transition-all cursor-pointer';
+        }
+      });
+    }
+
+    function toggleExplodeStack() {
+      const rig = document.getElementById('spatial-rig');
+      const btn = document.getElementById('toggle-explode-btn');
+      if (!rig || !btn) return;
+      rig.classList.toggle('exploded');
+      btn.textContent = rig.classList.contains('exploded') ? 'Collapse 3D Depth' : 'Explode 3D Depth';
+    }
+
+    let simulatedClicks = 0;
+    function simulateLiveClick() {
+      simulatedClicks++;
+      const p1 = document.getElementById('pulse-1');
+      const p2 = document.getElementById('pulse-2');
+      const status = document.getElementById('stack-status-pill');
+      const counter = document.getElementById('click-counter-badge');
+      if (p1) p1.classList.add('fast');
+      if (p2) p2.classList.add('fast');
+      if (status) {
+        status.textContent = 'Lead Qualified ✓';
+        status.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-bold';
+      }
+      if (counter) {
+        counter.textContent = `Lead #${simulatedClicks} Booked`;
+      }
+      setTimeout(() => {
+        if (p1) p1.classList.remove('fast');
+        if (p2) p2.classList.remove('fast');
+      }, 1500);
+    }
+
+    // Mouse-tracking 3D Spatial Rig Tilt
+    const spatialStage = document.getElementById('spatial-stage');
+    const spatialRig = document.getElementById('spatial-rig');
+    if (spatialStage && spatialRig) {
+      spatialStage.addEventListener('mousemove', (e) => {
+        const rect = spatialStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        spatialRig.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg)`;
+      });
+      spatialStage.addEventListener('mouseleave', () => {
+        spatialRig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 6. 3D Card Tilt Physics
+    function handleCardTilt(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -8;
+      const ry = ((x / rect.width) - 0.5) * 8;
+      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      el.style.setProperty('--gx', `${(x / rect.width) * 100}%`);
+      el.style.setProperty('--gy', `${(y / rect.height) * 100}%`);
+    }
+    function resetCardTilt(el) {
+      el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    }
+
+    // 7. Modals & Drawer Controls
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        if (iconOpen) iconOpen.classList.toggle('hidden', isHidden);
+        if (iconClose) iconClose.classList.toggle('hidden', !isHidden);
+      });
+    }
+
+    function closeMobileMenu() {
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+      if (iconOpen) iconOpen.classList.remove('hidden');
+      if (iconClose) iconClose.classList.add('hidden');
+    }
+
+    function openServiceModal(id) {
+      const srv = SERVICES_DATA.find(s => s.id === id);
+      if (!srv) return;
+      document.getElementById('modal-srv-badge').textContent = srv.badge;
+      document.getElementById('modal-srv-title').textContent = srv.name;
+      document.getElementById('modal-srv-desc').textContent = srv.desc;
+      document.getElementById('modal-srv-list').innerHTML = srv.items.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="text-[#FF5500] font-bold">✓</span>
+          <span>${item}</span>
+        </li>
+      `).join('');
+      document.getElementById('modal-srv-cta').onclick = () => {
+        closeServiceModal();
+        openAuditModal([srv.id]);
+      };
+      const modal = document.getElementById('service-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('service-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    let selectedAuditServices = new Set(['meta-ads', 'whatsapp-ai']);
+    function renderAuditChips() {
+      const container = document.getElementById('audit-service-chips');
+      if (!container) return;
+      container.innerHTML = SERVICES_DATA.map(srv => {
+        const active = selectedAuditServices.has(srv.id);
+        return `
+          <button type="button" onclick="toggleAuditChip('${srv.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+              active
+                ? 'bg-[#FF5500] border-[#FF5500] text-white'
+                : 'bg-neutral-100 border-black/10 text-neutral-700 hover:bg-neutral-200'
+            }">
+            ${active ? '✓ ' : '+ '}${srv.name}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleAuditChip(id) {
+      if (selectedAuditServices.has(id)) {
+        selectedAuditServices.delete(id);
+      } else {
+        selectedAuditServices.add(id);
+      }
+      renderAuditChips();
+    }
+
+    function openAuditModal(preselect = null) {
+      if (Array.isArray(preselect)) {
+        selectedAuditServices = new Set(preselect);
+      }
+      renderAuditChips();
+      document.getElementById('audit-form-view').classList.remove('hidden');
+      document.getElementById('audit-success-view').classList.add('hidden');
+      const modal = document.getElementById('audit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAuditModalWithIndustry() {
+      const ind = INDUSTRIES_DATA.find(i => i.id === selectedIndustryId);
+      openAuditModal(['meta-ads', 'google-ads', 'whatsapp-ai']);
+      const input = document.getElementById('audit-business-input');
+      if (input && ind) {
+        input.placeholder = `Your ${ind.name} Brand Name`;
+      }
+    }
+
+    function closeAuditModal() {
+      const modal = document.getElementById('audit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitAuditForm(e) {
+      e.preventDefault();
+      document.getElementById('audit-form-view').classList.add('hidden');
+      document.getElementById('audit-success-view').classList.remove('hidden');
+    }
+
+    function copyAddress() {
+      const addr = 'Outer Ring Rd, Devarabisanahalli, Bellandur, Bengaluru, Karnataka 560103';
+      navigator.clipboard?.writeText(addr);
+      const btn = document.getElementById('copy-addr-btn');
+      if (btn) {
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.textContent = 'Copy Address'; }, 2000);
+      }
+    }
+
+    // 8. Scroll Progress, Reveal & Curtain Dismiss
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = `${pct}%`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices('all');
+      renderIndustries('all');
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+      setTimeout(() => {
+        const curtain = document.getElementById('entrance-curtain');
+        if (curtain) curtain.classList.add('curtain-done');
+      }, 450);
+    });
+  </script>
+</body>
+</html>
